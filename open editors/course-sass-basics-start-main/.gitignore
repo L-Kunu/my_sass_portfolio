@@ -36,3 +36,9 @@
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# Web Development and Bundlers #
+################################
+node_modules/
+.parcel-cache/
+dist/
