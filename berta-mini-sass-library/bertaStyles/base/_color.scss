@@ -1,0 +1,53 @@
+﻿@use "../utils/variables" as *;
+@use "sass:map";
+@use "sass:color";
+
+@each $key, $value in $colors {
+  .text-#{$key} {
+    color: $value;
+  }
+
+  .text-hover-#{$key} {
+    &:hover {
+      color: $value;
+    }
+  }
+  .bg-#{$key} {
+    background-color: $value;
+  }
+
+  @if ($value != black and $value != white) {
+    // Creating shades for the colors
+    // Light variations
+    @for $c from 1 through 9 {
+      .text-#{$key}-light-#{$c} {
+        color: color.mix(white, $value, $c * 10%);
+      }
+
+      .text-hover-#{$key}-light-#{$c} {
+        &:hover {
+          color: color.mix(white, $value, $c * 10%);
+        }
+      }
+      .bg-#{$key}-light-#{$c} {
+        background-color: color.mix(white, $value, $c * 10%);
+      }
+    }
+
+    // Dark variations
+    @for $c from 1 through 9 {
+      .text-#{$key}-dark-#{$c} {
+        color: color.mix(black, $value, $c * 10%);
+      }
+
+      .text-hover-#{$key}-dark-#{$c} {
+        &:hover {
+          color: color.mix(black, $value, $c * 10%);
+        }
+      }
+      .bg-#{$key}-dark-#{$c} {
+        background-color: color.mix(black, $value, $c * 10%);
+      }
+    }
+  }
+}

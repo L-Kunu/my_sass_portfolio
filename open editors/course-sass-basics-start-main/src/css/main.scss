@@ -1,0 +1,23 @@
+/*Table of Comntents
+
+-------------------------------------
+
+-- base imports
+-- components imports
+layout imports
+
+*/
+
+// Base
+@use "./base/reset";
+@use "./base/typography";
+
+// Components
+@use "./components/buttons";
+@use "./components/navbar";
+@use "./components/hero";
+@use "./components/reason";
+
+// Layout
+@use "./layout/footer";
+@use "./layout/layout";

@@ -1,0 +1,52 @@
+﻿@use "sass:map";
+
+// Setting theme colors as variables
+$primary: #296d98;
+$primary_2nd: #1c4966;
+$secondary: #1ac888;
+$secondary_2nd: #097969;
+$error: #d32752;
+$error_2nd: #ff5733;
+$info: #cfab81;
+$lovely: #f36f63;
+
+// Sass maps; right below:
+// color palette
+$colors: (
+  "primary": $primary,
+  "secondary": $secondary,
+  "secondary-2": $secondary_2nd,
+  "error": $error,
+  "error-2": $error_2nd,
+  "info": $info,
+  "lovely": $lovely,
+  "blue": #0000ff,
+  "yellow": #ffff00,
+  "green": #00ff00,
+  "red": red,
+  "orange": #ffa500,
+  "purple": #9d00ff,
+  "gray": #808080,
+  "black": black,
+  "white": white,
+);
+
+// @debug map-get($colors, "purple");
+
+// Spacing
+$base-padding: 0.75rem;
+$base-margin: 0.75rem;
+
+// borders
+$base-border-thickness: 1px;
+$base-border-radius: 20px;
+
+// box-shadows
+$base-box-shadow: 1px 3px 5px rgba(0, 0, 0, 0.1);
+
+// Font sizes
+$base-font-size: 1rem;
+$font-size-sm: $base-font-size * 0.75;
+$font-size-lg: $base-font-size * 1.5;
+$font-size-xl: $base-font-size * 2;
+$font-size-xxl: $base-font-size * 3;

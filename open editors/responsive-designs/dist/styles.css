@@ -1,0 +1,112 @@
+/*While importing modules/files with the @use method, you have to add a name space
+so that's why util was imported as "u" so as to shorten the code.
+Alternatively, you could also import it as a wild card like so "*",
+but then you run the chances of getting name conflicts should you
+declare fonts in another folder and want to import it, which was why
+@import was deprecated in the first place
+*/
+/* Normally, @forward would have been used here because both files are
+in the same folder, but because of the name spacing
+(importing functions as f) so there won't be naming conflicts if other functions are imported
+into this file, and it also helps to know where which folder a function is coming from.
+*/
+html {
+  box-sizing: border-box;
+  font-size: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Open Sans", sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.1;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 1rem + 2vw, 2.5rem);
+  /*This is the ideal solution at setting a responsive typography*/
+}
+
+h2 {
+  font-size: clamp(1.375rem, 0.875rem + 1.5vw, 2.5rem);
+}
+
+p {
+  margin-top: 0;
+  font-size: 1rem;
+}
+
+a,
+a:visited,
+a:active {
+  text-decoration: none;
+}
+
+:root {
+  --bg-color: hsl(0, 0%, 10%);
+  --text-color: hsl(0, 0%, 100%);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;
+  gap: 2.5rem;
+  width: min(100% - 2.5rem, 62.5rem);
+  margin-inline: auto;
+}
+@media (min-width: 56.25em) {
+  .grid {
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto;
+  }
+}
+.grid__main, .grid__sidebar {
+  padding: 2.5rem;
+}
+.grid__main {
+  background-color: hsl(6, 60%, 58%);
+}
+@media (max-width: 56.24875em) {
+  .grid__sidebar {
+    text-align: center;
+  }
+}
+@media (max-width: 43.74875em) {
+  .grid__sidebar {
+    text-align: right;
+  }
+}
+.grid__widget, .grid__widget--green {
+  background-color: hsl(350, 67%, 60%);
+  padding: 1rem;
+}
+.grid__widget--green {
+  background-color: yellowgreen;
+}
+
+/* VERY IMPORTANT!
+The order at which your rules are placed, will determine how they're display.
+In CSS / SCSS, the last rule overwrites previuos ones, so if you're setting rules
+for different screen sizes, the smallest(mobil), should be the first,
+subsequently followed be the next bigger (say medium) and the largest
+as the last... this order is for mobil first setting.
+
+For Desktop first settings, the logic gets reversed; the largest number comes first
+and follows down subsequently.
+*//*# sourceMappingURL=styles.css.map */

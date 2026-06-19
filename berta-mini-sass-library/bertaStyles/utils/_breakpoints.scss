@@ -1,0 +1,82 @@
+﻿@use "sass:map";
+
+// Breakpoints
+$breakpoints: (
+  "xs": 0,
+  "sm": 480px,
+  "md": 720px,
+  "lg": 960px,
+  "xl": 1200px,
+);
+
+//Mixins
+@mixin xs {
+  @media (min-width: map.get($breakpoints, "xs")) {
+    @content;
+  }
+}
+
+@mixin sm {
+  @media (min-width: map.get($breakpoints, "sm")) {
+    @content;
+  }
+}
+
+@mixin md {
+  @media (min-width: map.get($breakpoints, "md")) {
+    @content;
+  }
+}
+
+@mixin lg {
+  @media (min-width: map.get($breakpoints, "lg")) {
+    @content;
+  }
+}
+
+@mixin xl {
+  @media (min-width: map.get($breakpoints, "xl")) {
+    @content;
+  }
+}
+
+//A generic breakpoint mixin that can be used to sepcify breakpoints that aren't in our defalut ones
+@mixin breakpoint($bp: 0) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+//Example of how a reesponsive page could be set
+.responsive-test {
+  @include xs {
+    color: red;
+    background-color: whitesmoke;
+  }
+
+  @include sm {
+    color: pink;
+    background-color: rgb(118, 114, 119);
+  }
+
+  @include md {
+    color: aquamarine;
+  }
+
+  @include lg {
+    color: purple;
+    background-color: orange;
+  }
+
+  @include xl {
+    color: orangered;
+    background-color: greenyellow;
+    border: 4px solid gray;
+  }
+
+  @include breakpoint(1400px) {
+    color: green;
+    background-color: yellow;
+    border: none;
+  }
+}

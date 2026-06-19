@@ -1,0 +1,21 @@
+{
+  "name": "berta-mini-sass-library",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "sass-embedded": "^1.83.4",
+    "vite": "^6.1.0",
+    "vite-plugin-purgecss-updated-v5": "^1.2.4"
+  },
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}

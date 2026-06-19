@@ -1,0 +1,41 @@
+﻿@use "../util" as b;
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.1;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(b.rem(28), b.rem(16) + 2vw, b.rem(40));
+  // In the setting above, the first parameter sets the minimum font size that we want,
+  // the 2nd one sets the growth and desired size by screen increase, and the last
+  // one sets the maximum font size. This setting is to prevent abnormal growth of the font as the screen grows
+
+  /*This is the ideal solution at setting a responsive typography*/
+  //   font-size: calc(16px + 2vw);
+
+  //   @include u.breakpoint(medium) {
+  //     font-size: 36px;
+  //   }
+
+  //   @include u.breakpoint(large) {
+  //     font-size: 42px;
+  //   }
+}
+
+h2 {
+  font-size: clamp(b.rem(22), b.rem(14) + 1.5vw, b.rem(40));
+}
+p {
+  margin-top: 0;
+  font-size: b.rem(16);
+}
+
+a,
+a:visited,
+a:active {
+  text-decoration: none;
+}

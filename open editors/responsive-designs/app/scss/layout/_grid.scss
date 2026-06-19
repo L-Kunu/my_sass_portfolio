@@ -1,0 +1,59 @@
+﻿// Importing the util folder because that's where the media query we created is
+@use "../util" as u;
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;
+  gap: u.rem(40);
+  //   max-width: 62.5rem;
+  width: min(100% - u.rem(40), u.rem(1000));
+  margin-inline: auto; // this sets margin left and right
+
+  // to use the media query, we use @include and add the specific value
+  //we want to use as a parameter in the parenthesis just like below
+  @include u.breakpoint(large) {
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: auto;
+  }
+
+  &__main,
+  &__sidebar {
+    padding: u.rem(40);
+  }
+
+  &__main {
+    background-color: #f78b7f;
+  }
+
+  &__sidebar {
+    @include u.breakpoint-down(medium) {
+      text-align: center;
+    }
+
+    @include u.breakpoint-down(small) {
+      text-align: right;
+    }
+  }
+
+  &__widget {
+    background-color: hsl(350, 67%, 60%);
+    padding: u.rem(16);
+
+    &--green {
+      @extend .grid__widget;
+      background-color: yellowgreen;
+    }
+  }
+}
+
+/* VERY IMPORTANT!
+The order at which your rules are placed, will determine how they're display.
+In CSS / SCSS, the last rule overwrites previuos ones, so if you're setting rules
+for different screen sizes, the smallest(mobil), should be the first,
+subsequently followed be the next bigger (say medium) and the largest
+as the last... this order is for mobil first setting.
+
+For Desktop first settings, the logic gets reversed; the largest number comes first
+and follows down subsequently.
+*/

@@ -1,0 +1,37 @@
+﻿@use "sass:map";
+/* Normally, @forward would have been used here because both files are
+in the same folder, but because of the name spacing
+(importing functions as f) so there won't be naming conflicts if other functions are imported
+into this file, and it also helps to know where which folder a function is coming from.
+*/
+@use "functions" as f;
+
+// Setting up a mixin for media query
+// Sass map for min-width breakpoints
+//700px, 900px, 1440px
+$breakoints-up: (
+  "medium": f.em(700),
+  "large": f.em(900),
+  "xlarge": f.em(1440),
+);
+
+//Creating another map for max-width breakpoints
+//699.98px, 899.98px, 1439.98px:
+$breakpoints-down: (
+  "small": f.em(699.98),
+  "medium": f.em(899.98),
+  "large": f.em(1439.98),
+);
+
+// mixins
+@mixin breakpoint($size) {
+  @media (min-width: map-get($breakoints-up, $size)) {
+    @content;
+  }
+}
+
+@mixin breakpoint-down($size) {
+  @media (max-width: map-get($breakpoints-down, $size)) {
+    @content;
+  }
+}

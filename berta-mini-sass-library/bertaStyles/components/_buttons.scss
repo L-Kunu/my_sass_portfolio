@@ -1,0 +1,44 @@
+﻿@use "../utils/variables" as *;
+@use "../utils/functions" as *;
+@use "sass:color";
+
+@mixin btn($bg-color: #e2e2e2) {
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-block;
+  border: 0;
+  border-radius: $base-border-radius;
+  padding: $base-padding ($base-padding * 2);
+  background-color: $bg-color;
+}
+
+// Creating a generic button that will use the default color of btn if a color isn't passed locally
+
+.btn {
+  @include btn;
+}
+
+@each $key, $value in $colors {
+  .btn-#{$key} {
+    @include btn($value);
+    &:hover {
+      background-color: color.adjust($value, $lightness: 10%);
+    }
+  }
+  .btn-outlined-#{$key} {
+    @include btn(#fff);
+    border: $base-border-thickness solid $value;
+    &:hover {
+      background-color: $value;
+    }
+  }
+
+  .btn-complement-#{$key} {
+    @include btn($value);
+    color: light-comp($value);
+    &:hover {
+      color: $value;
+      background-color: light-comp($value);
+    }
+  }
+}

@@ -1,0 +1,28 @@
+﻿/*While importing modules/files with the @use method, you have to add a name space
+so that's why util was imported as "u" so as to shorten the code.
+Alternatively, you could also import it as a wild card like so "*",
+but then you run the chances of getting name conflicts should you
+declare fonts in another folder and want to import it, which was why
+@import was deprecated in the first place
+*/
+
+@use "../util" as u;
+
+html {
+  box-sizing: border-box;
+  font-size: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: u.$font;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}

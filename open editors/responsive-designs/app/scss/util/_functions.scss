@@ -1,0 +1,24 @@
+﻿// For division, Sass doesn't accept "/", so we have to import and use a the math module
+//and use it's division method as shown below
+@use "sass:math";
+
+@function rem($pixel) {
+  //throw an error if the parameter has a unit while using fucntion elsewhere
+  @if math.is-unitless($pixel) {
+    @return math.div($pixel, 16) + rem;
+
+    // Else divid $pixel by 16 to return rems
+  } @else {
+    @error "Don't use units when using the rem function; only numbers";
+  }
+}
+
+// Function for em
+@function em($pixel) {
+  //Same as the above conditional statement
+  @if math.is-unitless($pixel) {
+    @return math.div($pixel, 16) + em;
+  } @else {
+    @error "Don't use units when using the em function; only numbers";
+  }
+}

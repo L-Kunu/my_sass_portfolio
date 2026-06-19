@@ -1,0 +1,22 @@
+﻿/* Imports have to follow hierarchical order, that means;
+if the styling of a file depends on values from another file,
+then it has to be imported below the file it is dependent on like it is done here below;
+base is using variables declared in the variables file and so has to be below it.
+*/
+
+//
+
+/*~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~*/
+
+// Variable and functions
+@use "variables";
+
+// base and layout
+@use " base";
+
+// Colors and themes
+
+// Components like (button, card, navbar, etc...)
+@use "components/card";
+
+// Utilities; (margin, padding, opcity) classes

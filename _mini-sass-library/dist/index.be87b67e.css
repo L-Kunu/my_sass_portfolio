@@ -1,0 +1,52 @@
+* {
+  color: inherit;
+  margin: 0;
+}
+
+body {
+  font-family: Open Sans, sans-serif;
+}
+
+ul {
+  padding: 0;
+  list-style-type: none;
+}
+
+hr {
+  border: 0;
+  border-top: 1px dotted #efefef;
+}
+
+img {
+  max-width: 100%;
+}
+
+h1 a {
+  color: red;
+}
+
+.test {
+  color: #296d98;
+}
+
+.card {
+  border: 1px solid #ddd;
+  padding: .75rem;
+  display: block;
+  box-shadow: 1px 3px 5px #0000001a;
+}
+
+.card.card-title {
+  padding-bottom: .75rem;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.card.card-body {
+  font-size: 1rem;
+}
+
+.card.card-body a {
+  text-decoration: none;
+}
+/*# sourceMappingURL=index.be87b67e.css.map */
